@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>📊 Admin Dashboard</h1>
+
+    <p>
+      Logged in as <strong><%= user.email %></strong> |
+      <a href="/">Home</a> |
+      <a href="/logout">Logout</a>
+    </p>
+  </header>
+
+  <main>
+    <table border="1" cellpadding="8">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>City</th>
+          <th>Status</th>
+          <th>Source</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% events.forEach(event => { %>
+          <tr>
+            <td><%= event.title %></td>
+            <td><%= event.city %></td>
+            <td><%= event.status %></td>
+            <td><%= event.source %></td>
+            <td>
+              <% if (event.status !== "imported") { %>
+                <form action="/api/events/<%= event._id %>/import" method="POST">
+                  <button type="submit">Import</button>
+                </form>
+              <% } else { %>
+                Imported
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+
+</body>
+</html>

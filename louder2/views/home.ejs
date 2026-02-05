@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Louder Events – Sydney</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🎉 Sydney Events</h1>
+
+    <% if (user) { %>
+      <p>Welcome, <strong><%= user.name %></strong> |
+        <a href="/dashboard">Dashboard</a> |
+        <a href="/logout">Logout</a>
+      </p>
+    <% } else { %>
+      <a href="/auth/google">Login with Google</a>
+    <% } %>
+  </header>
+
+  <main>
+    <% if (events.length === 0) { %>
+      <p>No events available.</p>
+    <% } %>
+
+    <% events.forEach(event => { %>
+      <div class="event-card">
+        <h2><%= event.title %></h2>
+
+        <p><strong>Date:</strong>
+          <%= event.dateTime ? event.dateTime.toDateString() : "TBA" %>
+        </p>
+
+        <p><strong>City:</strong> <%= event.city %></p>
+        <p><strong>Source:</strong> <%= event.source %></p>
+
+        <form action="/api/leads" method="POST">
+          <input type="hidden" name="eventId" value="<%= event._id %>" />
+
+          <input type="email" name="email" placeholder="Your email" required />
+
+          <label>
+            <input type="checkbox" name="consent" value="true" required />
+            I agree to receive updates
+          </label>
+
+          <button type="submit">GET TICKETS</button>
+        </form>
+
+        <p>
+          <a href="<%= event.originalUrl %>" target="_blank">
+            View original event →
+          </a>
+        </p>
+      </div>
+    <% }) %>
+  </main>
+
+</body>
+</html>
